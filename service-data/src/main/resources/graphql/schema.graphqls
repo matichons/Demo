@@ -1,0 +1,39 @@
+type Customer {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String
+    status: String!
+    externalId: String!
+    createdAt: String!
+    updatedAt: String
+}
+
+input CreateCustomerInput {
+    name: String!
+    email: String!
+    phone: String
+    status: String!
+    externalId: String!
+}
+
+input UpdateCustomerInput {
+    name: String
+    email: String
+    phone: String
+    status: String
+    externalId: String
+}
+
+type Query {
+    customer(id: ID!): Customer
+    customerByEmail(email: String!): Customer
+    customerByExternalId(externalId: String!): Customer
+    allCustomers: [Customer!]!
+}
+
+type Mutation {
+    createCustomer(input: CreateCustomerInput!): Customer!
+    updateCustomer(id: ID!, input: UpdateCustomerInput!): Customer!
+    deleteCustomer(id: ID!): Boolean!
+}

@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  service-api:
+    build:
+      context: ./service-api
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - GRPC_CLIENT_SERVICE-THIRDPARTY_ADDRESS=static://service-thirdparty:9090
+    depends_on:
+      - service-thirdparty
+    networks:
+      - customer-network
+
+  service-thirdparty:
+    build:
+      context: ./service-thirdparty
+      dockerfile: Dockerfile
+    ports:
+      - "9090:9090"
+      - "8082:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+    networks:
+      - customer-network
+
+  service-data:
+    build:
+      context: ./service-data
+      dockerfile: Dockerfile
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_DATASOURCE_URL=jdbc:h2:mem:customerdb
+    networks:
+      - customer-network
+
+networks:
+  customer-network:
+    driver: bridge

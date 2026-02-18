@@ -1,0 +1,25 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: service-api
+
+grpc:
+  client:
+    service-thirdparty:
+      address: 'static://localhost:9090'
+      negotiation-type: plaintext
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.customer.serviceapi: DEBUG
